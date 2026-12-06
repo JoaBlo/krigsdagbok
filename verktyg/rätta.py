@@ -40,7 +40,7 @@ if bes.get("osakra"):
     sek = t[i:j].rstrip("\n").split("\n")
     keep = [r for r in sek if not (r.startswith("| ") and not r.startswith("| Rad") and
             any(omfattar(r.split("|")[1], k) for k in bes["osakra"]))]
-    keep += list(bes["osakra"].values())
+    keep += [v for v in bes["osakra"].values() if v]  # tomt värde = raden stryks
     t = t[:i] + "\n".join(keep) + "\n" + t[j:]
 if bes.get("dubbel"):
     blk = ("## Dubbelläsning\nOberoende läsare (utan att ha sett transkriptionen), "
