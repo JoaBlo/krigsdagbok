@@ -33,6 +33,11 @@ eller kör `python3 hamta.py <länk> [bilder]` så läggs raden till automatiskt
 | https://digihakemisto.net/aineisto/2373687510 | alla | 10535 Jalkaväkirykmentti 13. I pataljoona, 23.8.1944 - 2.11.1944 1944-1944 |
 | https://astia.narc.fi/uusiastia/viewer/?fileId=&aineistoId=2373687912 | alla | 10536 Jalkaväkirykmentti 13. I pataljoona. Jääkärijoukkue, 21.5.1944 - 22.8.1944 1944-1944 |
 | https://astia.narc.fi/uusiastia/viewer/?fileId=&aineistoId=2373688435 | alla | 10537 Jalkaväkirykmentti 13. I pataljoona. Jääkärijoukkue, 29.8.1944 - 2.11.1944 1944-1944 |
+| https://astia.narc.fi/uusiastia/kortti_aineisto.html?id=2373607299 | alla | 10465 Jalkaväkirykmentti 13. 2. komppania, 27.6.1941 - 30.6.1942 1941-1942 |
+| https://astia.narc.fi/uusiastia/kortti_aineisto.html?id=2373609459 | alla | 10466 Jalkaväkirykmentti 13. 2. komppania, 1.7.1942 - 1.11.1943 1942-1943 |
+| https://astia.narc.fi/uusiastia/kortti_aineisto.html?id=2373611506 | alla | 10467 Jalkaväkirykmentti 13. 2. komppania, 1.11.1943 - 22.8.1944 1943-1944 |
+| https://astia.narc.fi/uusiastia/kortti_aineisto.html?id=2373613642 | alla | 10468 Jalkaväkirykmentti 13. 2. komppania, 22.8.1944 - 1.12.1944 1944-1944 |
+
 
 
 ## Kontext
