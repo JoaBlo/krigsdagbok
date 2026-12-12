@@ -7,6 +7,7 @@ volym (signum), vilka bilder (NNN), scratchpad-mapp, och de sista raderna av sid
 - `CLAUDE.md`: avsnitten **Filens huvud**, **Regler för transkription** och **Förklaringar**.
 - `namn.md`: kända personer, orter, förband, händer, förkortningar och konventioner
   (t.ex. `{marg: …}`, `{sidnr: N}`). Använd samma stavning som där när bilden stöder det.
+  Läs inte `namn_full.md` (samma fil med förekomstlistor – stor och onödig för läsningen).
 - `volymer/<signum>/kalla.md`: titel, Astia-länk och källhänvisning för varje bild (till filhuvudet).
 - En redan färdig fil i `volymer/<signum>/transkriptioner/` (om det finns) som mönster för formatet.
 

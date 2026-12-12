@@ -796,7 +796,7 @@
     if (v !== "page") { const h = "#" + (v === "dok" && arg != null ? "dok-" + arg : HASH[v]); if (location.hash !== h) history.pushState(null, "", h); }
     if (v === "page") { restoreMain(); showPage(idx); }
     else if (v === "list") viewList(); else if (v === "dok") (arg != null ? viewDok(+arg) : viewDokIndex());
-    else if (v === "tid") viewTid(); else if (v === "namn") viewDoc("namn.md");
+    else if (v === "tid") viewTid(); else if (v === "namn") viewDoc("namn_full.md");
     else if (v === "ord") viewDoc("ordlista.md", { cls: "ordl", ph: "Sök ord eller förkortning …" });
     else viewOm();
     if (v !== "page") $("#main").scrollTop = 0;

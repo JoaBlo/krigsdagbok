@@ -61,7 +61,9 @@ eller kör `python3 hamta.py <länk> [bilder]` så läggs raden till automatiskt
 - `verktyg/lasare.md`, `verktyg/dubbellasare.md` – instruktionerna till läsarna i en omgång
 - `verktyg/oversattare.md` – instruktion för den svenska översättningen av finska sidor
 - `verktyg/rätta.py` – för in besluten efter dubbelläsning (rader, osäkra passager, avsnittet Dubbelläsning)
-- `bygg_namn.py` – fyller i "Förekomster" i namn.md ur transkriptionerna
+- `bygg_namn.py` – fyller i "Förekomster" ur transkriptionerna och skriver `namn_full.md`
+  (det som visas på webbsidan). I namn.md står kolumnen tom på rader med sökformer, så att filen
+  hålls liten – läs och redigera namn.md, aldrig namn_full.md.
 
 ## Hänvisningar
 `10457/005:12` = volym 10457, bild (jakso) 5, rad 12. Inom samma volym räcker `005:12`.
@@ -73,7 +75,7 @@ Du är en erfaren paleograf. Gå igenom volymerna i tabellens ordning och bilder
 3. Läs namn.md innan du börjar. Där finns personer, orter, förband, skrivarhänder,
    lösta förkortningar och konventioner. För in nya namn, orter, förband, händer och
    förkortningar i namn.md med sökformer i backticks (alla stavningar som förekommer).
-   Förekomsterna (`volym/bild:rad`) fylls i av `python3 bygg_namn.py`.
+   Förekomsterna (`volym/bild:rad`) fylls i av `python3 bygg_namn.py` (i namn_full.md).
 4. Efter varje omgång (se Omgångar) dubbelläser en annan läsare de osäkra passagerna utan att ha sett
    transkriptionen. Avvikande läsningar antecknas i filen under rubriken "Dubbelläsning".
 5. Är bilden vriden, rätas den upp och sparas rättvänd. Originalet kan alltid hämtas
@@ -147,7 +149,9 @@ Varje transkription börjar så här (fälten används av webbvisaren):
 ## Omgångar
 - En omgång = **10–20 bilder** i följd (normalt 15). En omgång slutar alltid vid volymens slut, så att
   varje commit bara gäller en volym (sista omgången i en volym kan alltså vara kortare).
-- "kör" = kör omgång efter omgång i tabellens ordning tills allt är klart eller användaren säger stopp.
+- "kör" = kör **en** omgång (nästa i tabellens ordning), pusha och stanna sedan. Avsluta med
+  "Klar – kör `/clear` och skriv kör för nästa omgång" (eller att allt är klart). Starta inte nästa
+  omgång i samma session: varje anrop läser om hela samtalet, så en lång session kostar mångdubbelt.
 - Ordningen i varje omgång:
   1. **Förstaläsning, parallellt:** dela omgången i 3 block om ca 5 bilder i följd och starta en
      läsare (hjälpagent) per block med instruktionen i `verktyg/lasare.md`. Ge varje läsare volym,
@@ -167,12 +171,12 @@ Varje transkription börjar så här (fälten används av webbvisaren):
   högst 2 per ställe. Hellre `[ord?]` än fler inzoomningar.
 - Ordlistan (ordlista.md, med kontrollerade källor och citat) görs som ett eget pass när en volym är
   klar, inte i varje omgång.
-- För att spara tokens: starta gärna en ny session (`/clear`) mellan omgångarna; allt som behövs
-  finns i filerna.
+- En session per omgång (`/clear` mellan omgångarna); allt som behövs finns i filerna. Samma sak
+  gäller ordlistepasset: en egen session.
 - **Pusha aldrig före dubbelläsningen.** Det som syns på webbsidan ska vara dubbelläst,
   inte ett första utkast.
 - Bilderna pushas aldrig (de ligger i .gitignore); det som pushas är .md-filerna,
-  namn.md, ordlista.md och pages.json.
+  namn.md, namn_full.md, ordlista.md och pages.json.
 
 **Repot JoaBlo/krigsdagbok är publikt** och visas som webbsida via GitHub Pages
 (https://joablo.github.io/krigsdagbok/). Allt som pushas syns direkt för alla och finns kvar

@@ -3,7 +3,7 @@
 Du gör en oberoende andra läsning av osäkra ställen i en handskriven krigsdagbok. Du får av
 samordnaren: volym (signum), en lista med ställen `NNN:rad` + vad som är osäkert, och en scratchpad-mapp.
 
-**Läs inte** `volymer/<signum>/transkriptioner/` eller `namn.md`. Poängen är att du läser blint.
+**Läs inte** `volymer/<signum>/transkriptioner/`, `namn.md` eller `namn_full.md`. Poängen är att du läser blint.
 
 ## Läsning
 - Radnumrering: räkna rader av handskrift uppifrån; ett sidnummer som står på en egen rad räknas som

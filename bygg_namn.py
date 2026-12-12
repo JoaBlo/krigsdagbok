@@ -1,12 +1,17 @@
 #!/usr/bin/env python3
-"""Fyller i kolumnen "Förekomster" i namn.md automatiskt.
+"""Fyller i kolumnen "Förekomster" ur namn.md och skriver resultatet till namn_full.md.
 
 Kör:  python3 bygg_namn.py   (före bygg_index.py)
 
-Varje rad i en tabell i namn.md som har en kolumn "Förekomster" och sökformer i backticks i
-första kolumnen, t.ex. | `Blomqvist` `Blomquist` | … |, får Förekomster ersatt med alla
+namn.md är källfilen: den redigeras för hand och läses av läsarna. I den står kolumnen
+"Förekomster" tom på alla rader som har sökformer i backticks, så att filen hålls liten.
+namn_full.md är samma fil med förekomsterna ifyllda; den visas i webbvisaren och ska inte
+redigeras (den skrivs över varje gång).
+
+Varje rad i en tabell som har en kolumn "Förekomster" och sökformer i backticks i
+första kolumnen, t.ex. | `Blomqvist` `Blomquist` | … |, får Förekomster ifyllt med alla
 träffar i volymer/*/transkriptioner/NNN.md, som `10457/005:27`.
-Rader utan backticks i första kolumnen lämnas orörda (förekomsterna förs då in för hand).
+Rader utan backticks i första kolumnen lämnas orörda (förekomsterna förs då in för hand i namn.md).
 
 Sökningen görs i transkriptionens kodblock, rad för rad, sedan markeringar tagits bort
 ([ ] ? ⸌ ⸍ ~~), så att `Blomqvist` hittas även i [Blomqvist/Blomquist?]. Formen måste stå
@@ -18,7 +23,9 @@ import re, pathlib
 
 ROT = pathlib.Path(__file__).parent
 NAMN = ROT / "namn.md"
+FULL = ROT / "namn_full.md"
 ORD = r"0-9A-Za-zÅÄÖåäöÉéÜü"
+HUVUD = "*Skapas av `bygg_namn.py` ur namn.md – redigera inte här, ändringar skrivs över.*\n\n"
 
 
 def rader():
@@ -52,8 +59,9 @@ def forekomster(former):
     return ", ".join(f"{v}/{b}:{n}" for v, b, n in trf) if trf else "–"
 
 
-ut, kol, andrade = [], None, 0
+kalla, full, kol, antal = [], [], None, 0
 for r in NAMN.read_text("utf-8").splitlines():
+    rk = rf = r
     if r.startswith("|"):
         c = [x.strip() for x in r.strip().strip("|").split("|")]
         if "Förekomster" in c:
@@ -61,12 +69,17 @@ for r in NAMN.read_text("utf-8").splitlines():
         elif kol is not None and not re.match(r"^\|[\s:|-]+\|?\s*$", r) and len(c) > kol:
             former = re.findall(r"`([^`]+)`", c[0])
             if former:
-                ny = forekomster(former)
-                if c[kol] != ny:
-                    c[kol] = ny; andrade += 1
-                r = "| " + " | ".join(c) + " |"
+                c[kol] = ""
+                rk = "| " + " | ".join(c) + " |"
+                c[kol] = forekomster(former); antal += 1
+                rf = "| " + " | ".join(c) + " |"
     else:
         kol = None
-    ut.append(r)
-NAMN.write_text("\n".join(ut) + "\n", "utf-8")
-print(f"namn.md: {andrade} rader uppdaterade ({len(ALLA)} transkriberade rader genomsökta)")
+    kalla.append(rk); full.append(rf)
+
+ny = "\n".join(kalla) + "\n"
+if NAMN.read_text("utf-8") != ny:
+    NAMN.write_text(ny, "utf-8")
+FULL.write_text(HUVUD + "\n".join(full) + "\n", "utf-8")
+print(f"namn_full.md: {antal} rader med förekomster ({len(ALLA)} transkriberade rader genomsökta); "
+      f"namn.md {NAMN.stat().st_size // 1024} kB, namn_full.md {FULL.stat().st_size // 1024} kB")

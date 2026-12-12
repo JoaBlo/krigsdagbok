@@ -27,7 +27,7 @@ pages = json.load(open(os.path.join(ROT, "pages.json"), encoding="utf-8"))
 files = {}
 md = sorted(glob.glob(os.path.join(ROT, "volymer", "*", "transkriptioner", "*.md")))
 md += sorted(glob.glob(os.path.join(ROT, "volymer", "*", "kalla.md")))
-md += [os.path.join(ROT, f) for f in ("namn.md", "ordlista.md") if os.path.exists(os.path.join(ROT, f))]
+md += [os.path.join(ROT, f) for f in ("namn_full.md", "ordlista.md") if os.path.exists(os.path.join(ROT, f))]
 for fn in md:
     rel = os.path.relpath(fn, ROT)
     files[rel] = open(fn, encoding="utf-8").read()
